@@ -1,0 +1,302 @@
+/* ============================================
+   RESPONSIVE OVERRIDES — All Devices
+   TV (4K) → Desktop → Laptop → Tablet → Mobile
+   ============================================ */
+
+/* ============================================
+   1. TV / 4K DISPLAYS (≥ 2200px)
+   ============================================ */
+@media (min-width: 2200px) {
+  html { font-size: 20px; }
+  :root { --max-width: 1700px; --nav-height: 84px; }
+  .hero__title { font-size: clamp(3rem, 4vw, 4.6rem); }
+  .hero__desc { font-size: 1.25rem; }
+  .stat-card__num { font-size: 3.2rem; }
+}
+
+/* ============================================
+   2. LARGE DESKTOP / FULL HD TV (≥ 1920px)
+   ============================================ */
+@media (min-width: 1920px) and (max-width: 2199px) {
+  html { font-size: 18px; }
+  :root { --max-width: 1500px; --nav-height: 78px; }
+}
+
+/* ============================================
+   3. LAPTOP / SMALL DESKTOP (1200–1920px)
+   — default design target, no overrides needed
+   ============================================ */
+
+/* ============================================
+   4. SMALL LAPTOP (≤ 1200px)
+   ============================================ */
+@media (max-width: 1200px) {
+  .hero__inner { padding: 110px 24px 70px; }
+  .hero__card { padding: 26px; }
+  .stats { gap: 18px; }
+  .stat-card { padding: 26px 18px; }
+  .section { padding: 5.5rem 0; }
+}
+
+/* ============================================
+   5. TABLET LANDSCAPE / SMALL LAPTOP (≤ 1024px)
+   ============================================ */
+@media (max-width: 1024px) {
+
+  /* --- Navigation: hamburger from here --- */
+  .nav__toggle { display: flex; }
+  .nav__links {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0; right: 0;
+    flex-direction: column;
+    background: var(--surface);
+    padding: 20px;
+    gap: 2px;
+    box-shadow: var(--shadow-md);
+    border-bottom: 1px solid var(--border);
+    transform: translateY(-130%);
+    transition: transform 0.4s var(--ease);
+    max-height: calc(100vh - var(--nav-height));
+    overflow-y: auto;
+  }
+  .nav__links.open { transform: translateY(0); }
+  .nav__links .nav__link {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: var(--radius-sm);
+  }
+  .nav__links .nav__link::after { display: none; }
+  .nav__links .nav__cta {
+    display: inline-flex;
+    margin: 10px 0 4px;
+    align-self: flex-start;
+  }
+
+  /* --- Hero: single column --- */
+  .hero__inner { grid-template-columns: 1fr; gap: 40px; padding: 100px 24px 60px; }
+  .hero__content { max-width: 640px; margin: 0 auto; text-align: center; }
+  .hero__typed-wrapper { justify-content: center; }
+  .hero__desc { margin-left: auto; margin-right: auto; }
+  .hero__actions { justify-content: center; }
+  .hero__social { justify-content: center; }
+  .hero__visual { display: none; }
+
+  /* --- Grids --- */
+  .featured-grid, .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid { grid-template-columns: 1fr; }
+  .about__sidebar { position: static; max-width: 420px; margin: 0 auto; width: 100%; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+
+  /* --- Skills --- */
+  .soft-skills-grid { grid-template-columns: 1fr; margin-top: 24px; }
+  .skill-categories { grid-template-columns: 1fr; }
+
+  /* --- Timeline --- */
+  .timeline { max-width: 640px; }
+}
+
+/* ============================================
+   6. TABLET PORTRAIT / LARGE MOBILE (≤ 768px)
+   ============================================ */
+@media (max-width: 768px) {
+
+  :root { --nav-height: 64px; }
+
+  /* --- Nav --- */
+  .nav__inner { padding: 0 20px; }
+
+  /* --- Hero --- */
+  .hero { min-height: auto; }
+  .hero__inner { padding: 90px 20px 50px; gap: 24px; }
+  .hero__title { font-size: clamp(2.1rem, 8vw, 2.8rem); letter-spacing: -1px; }
+  .hero__typed-wrapper { font-size: 1rem; min-height: 28px; }
+  .hero__desc { font-size: 1rem; }
+  .hero__greeting { font-size: 0.78rem; padding: 6px 14px; }
+  .hero__actions { flex-direction: column; }
+  .hero__actions .btn { width: 100%; justify-content: center; min-height: 48px; }
+  .hero__social { margin-top: 28px; }
+  .hero__social a { width: 46px; height: 46px; }
+
+  /* --- Sections --- */
+  .section { padding: 4rem 0; }
+  .section__desc { font-size: 0.95rem; }
+  .section__head { margin-bottom: 2.5rem; }
+
+  /* --- Stats --- */
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .stat-card { padding: 22px 14px; }
+  .stat-card__num { font-size: 2rem; }
+
+  /* --- Grids: all single column --- */
+  .featured-grid,
+  .projects-grid,
+  .blog-grid,
+  .cert-grid,
+  .achievements-list,
+  .skill-categories,
+  .about__highlights {
+    grid-template-columns: 1fr;
+  }
+  .about__highlights { gap: 12px; }
+
+  /* --- Marquee --- */
+  .marquee { padding: 16px 0; }
+  .marquee__inner { gap: 28px; animation-duration: 25s; }
+  .marquee__item { font-size: 0.82rem; }
+  .marquee__item::after { margin-left: 28px; }
+
+  /* --- Page header --- */
+  .page-header { padding: 90px 0 44px; }
+  .page-header__title { font-size: clamp(1.7rem, 6vw, 2.4rem); }
+
+  /* --- Cards --- */
+  .project-card__body, .blog-card__body { padding: 18px; }
+  .cert-card { padding: 18px; gap: 14px; }
+  .cert-card__icon { width: 48px; height: 48px; min-width: 48px; font-size: 1.3rem; }
+
+  /* --- Timeline --- */
+  .timeline { padding-left: 24px; }
+  .timeline__item { padding: 18px 20px; }
+  .timeline__item::before { left: -23px; width: 13px; height: 13px; }
+
+  /* --- Contact --- */
+  .contact-form { padding: 24px; }
+  .contact-info-card { padding: 28px 24px; }
+
+  /* Prevent iOS Safari auto-zoom on input focus */
+  .form-input, .form-textarea, .form-select { font-size: 16px; }
+
+  /* --- CTA --- */
+  .cta-section { padding: 36px 20px; }
+  .cta-section .btn { min-height: 48px; }
+
+  /* --- Footer --- */
+  .footer { padding: 48px 0 20px; }
+  .footer__grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer__bottom { flex-direction: column; gap: 8px; text-align: center; }
+
+  /* --- Blog post --- */
+  .blog-post { padding: 28px 20px 56px; }
+  .blog-post__body p { font-size: 0.98rem; }
+  .blog-post__footer { flex-direction: column; gap: 20px; align-items: flex-start; }
+  .blog-post__code { font-size: 0.78rem; padding: 14px; }
+
+  /* --- Filters --- */
+  .filters { gap: 8px; }
+  .filter-btn { padding: 9px 16px; font-size: 0.8rem; min-height: 44px; }
+
+  /* --- Back to top / touch targets --- */
+  .back-to-top { width: 52px; height: 52px; bottom: 20px; right: 20px; }
+  .nav__toggle { padding: 12px; }
+}
+
+/* ============================================
+   7. MOBILE (≤ 480px)
+   ============================================ */
+@media (max-width: 480px) {
+
+  .hero__inner { padding: 80px 16px 40px; }
+  .hero__title { font-size: clamp(1.8rem, 9vw, 2.3rem); }
+  .hero__desc { font-size: 0.92rem; }
+  .hero__social a { width: 42px; height: 42px; }
+  .hero__social a svg { width: 18px; height: 18px; }
+
+  .container { padding: 0 16px; }
+
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat-card__num { font-size: 1.7rem; }
+  .stat-card__label { font-size: 0.68rem; letter-spacing: 0.5px; }
+
+  .section { padding: 3.2rem 0; }
+  .section__title { font-size: clamp(1.5rem, 7vw, 2rem); }
+
+  .project-card__title { font-size: 1.05rem; }
+  .blog-card__title { font-size: 1.05rem; }
+  .blog-card__banner { height: 150px; }
+
+  .contact-info-item { gap: 12px; }
+  .form-row { grid-template-columns: 1fr; }
+
+  .marquee__item { font-size: 0.75rem; }
+
+  .blog-post__meta { flex-wrap: wrap; gap: 12px; font-size: 0.78rem; }
+  .blog-post__title { font-size: clamp(1.4rem, 6vw, 1.8rem); }
+
+  .page-header__breadcrumb { font-size: 0.78rem; flex-wrap: wrap; justify-content: center; }
+}
+
+/* ============================================
+   8. SMALL MOBILE (≤ 360px)
+   ============================================ */
+@media (max-width: 360px) {
+
+  .hero__title { font-size: 1.65rem; }
+  .hero__typed-wrapper { font-size: 0.88rem; }
+  .hero__actions { gap: 10px; }
+  .btn { padding: 11px 20px; font-size: 0.84rem; }
+
+  .stats { grid-template-columns: 1fr; }
+  .stat-card__num { font-size: 2rem; }
+
+  .section__title { font-size: 1.4rem; }
+  .section__eyebrow { font-size: 0.68rem; letter-spacing: 1.4px; }
+
+  .project-card__tech { font-size: 0.66rem; padding: 3px 8px; }
+  .blog-card__date { font-size: 0.72rem; }
+
+  .tech-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+  .footer__social { flex-wrap: wrap; }
+  .footer__social a { width: 40px; height: 40px; }
+}
+
+/* ============================================
+   9. LANDSCAPE PHONES (short height)
+   ============================================ */
+@media (max-height: 560px) and (orientation: landscape) {
+  .hero { min-height: auto; }
+  .hero__inner { padding: 70px 24px 30px; }
+  .hero__scroll { display: none; }
+  .section { padding: 3rem 0; }
+  .page-header { padding: 76px 0 32px; }
+}
+
+/* Hide scroll hint on short screens and mobile */
+@media (max-width: 768px), (max-height: 640px) {
+  .hero__scroll { display: none; }
+}
+
+/* ============================================
+   10. TOUCH DEVICE REFINEMENTS
+   ============================================ */
+@media (hover: none) {
+  /* Disable hover-dependent effects that get stuck on touch */
+  .project-card:hover,
+  .blog-card:hover,
+  .stat-card:hover,
+  .cert-card:hover,
+  .tech-badge:hover,
+  .highlight-item:hover,
+  .timeline__item:hover,
+  .achievement-item:hover { transform: none; }
+  .shine-card::after { display: none; }
+  .card-lift:hover { transform: none; }
+  .lang-item:hover, .contact-social a:hover,
+  .footer__social a:hover { transform: none; }
+  .marquee:hover .marquee__inner { animation-play-state: running; }
+}
+
+/* ============================================
+   11. PRINT (resume-friendly)
+   ============================================ */
+@media print {
+  .nav, .loader, .back-to-top, .scroll-progress,
+  .cursor-dot, .cursor-ring, #particle-canvas,
+  .grid-overlay, .orb, .marquee, .wave-divider,
+  .hero__scroll, .footer__social { display: none !important; }
+  body { background: #fff; color: #000; }
+  .page { padding-top: 0; }
+  .section { padding: 1rem 0; }
+}
